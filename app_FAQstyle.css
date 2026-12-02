@@ -1,0 +1,272 @@
+@charset "UTF-8";
+@font-face {
+    font-family: 'Nikumaru'; 
+    src: url('nikumaru.otf') format('opentype'); 
+    font-weight: normal;
+    font-style: normal;
+}
+
+:root {
+   
+    --brand-blue: #0066CC;       
+    --brand-blue-dark: #003D7A;  
+    --brand-mint: #c8f7dc;       
+    --brand-sky: #a2c4f8;       
+    --brand-yellow: #FFCC00;     
+    --text-main: #4a4a4a;        
+    --text-sub: #666666;
+    --bg-color: #f4f9fc;         
+    --card-bg: #ffffff;
+    --border-color: #d8eaf5;
+    --pin-red: #EB5757;
+}
+
+/* ダークモード対応 */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --brand-blue: #4fc3f7;
+        --brand-blue-dark: #81d4fa;
+        --brand-mint: #1b3b2b;
+        --brand-sky: #1e2f4d;
+        --text-main: #f0f0f0;
+        --text-sub: #b0b8c0;
+        --bg-color: #12171c;
+        --card-bg: #1c242b;
+        --border-color: #2c3842;
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    line-height: 1.65;
+    padding: 16px;
+    padding-bottom: 40px;
+}
+
+/* ヘッダー：アイコン背景のミント〜スカイブルーのグラデーションを再現 */
+header {
+    text-align: center;
+    margin-bottom: 20px;
+    padding: 20px 16px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--brand-mint) 0%, var(--brand-sky) 100%);
+    box-shadow: 0 3px 8px rgba(41, 182, 246, 0.15);
+}
+
+header h1 {
+    font-family: 'Nikumaru', sans-serif;
+    font-size: 1.4rem;
+    color: var(--text-main);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+}
+
+header p {
+    font-size: 0.85rem;
+    color: var(--text-main);
+    opacity: 0.85;
+    font-weight: bold;
+}
+
+/* 目次ナビゲーション */
+.toc {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.toc a {
+    display: block;
+    background-color: var(--card-bg);
+    color: var(--brand-blue-dark);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: bold;
+    padding: 10px 8px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1.5px solid var(--border-color);
+    transition: background-color 0.2s;
+}
+
+.toc a:active {
+    background-color: var(--border-color);
+}
+
+/* セクションカード */
+section {
+    background-color: var(--card-bg);
+    border-radius: 14px;
+    padding: 18px 16px;
+    margin-bottom: 16px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+h2 {
+    font-size: 1.08rem;
+    margin-bottom: 12px;
+    padding-left: 10px;
+    border-left: 5px solid var(--brand-blue);
+    color: var(--text-main);
+}
+
+h3 {
+    font-size: 0.95rem;
+    margin-top: 16px;
+    margin-bottom: 6px;
+    color: var(--brand-blue-dark);
+}
+
+p, li {
+    font-size: 0.9rem;
+    color: var(--text-main);
+}
+
+ul {
+    padding-left: 20px;
+    margin-bottom: 10px;
+}
+
+li {
+    margin-bottom: 6px;
+}
+
+/* ピン凡例リスト */
+.pin-list {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 8px;
+}
+
+.pin-item {
+    display: flex;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.pin-item:last-child {
+    border-bottom: none;
+}
+
+/* 「半分以下」「残りわずか」などの文字も収まる丸型バッジ */
+.pin-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.72rem;
+    line-height: 1.15;
+    padding: 2px;
+    margin-right: 12px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.12);
+}
+
+.pin-blue {
+    background-color: var(--brand-blue);
+    font-size: 0.95rem;
+}
+
+.pin-yellow {
+    background-color: var(--brand-yellow);
+    color: #333333;
+    border: 1px solid #e0e000;
+}
+
+.pin-red {
+    background-color: var(--pin-red);
+}
+
+.pin-large-text {
+    font-size: 0.95rem;
+}
+
+.pin-desc strong {
+    display: block;
+    font-size: 0.95rem;
+    margin-bottom: 2px;
+}
+
+.pin-desc span {
+    font-size: 0.82rem;
+    color: var(--text-sub);
+}
+
+/* 注意ボックス（アイコンのイエローをアクセントに使用） */
+.note-box {
+    background-color: rgba(245, 245, 0, 0.14);
+    border-left: 4px solid #e6d800;
+    border-radius: 6px;
+    padding: 12px;
+    margin-top: 12px;
+    font-size: 0.85rem;
+}
+
+/* FAQアコーディオン */
+details {
+    border-bottom: 1px solid var(--border-color);
+    padding: 12px 0;
+}
+
+details:last-child {
+    border-bottom: none;
+}
+
+summary {
+    font-weight: bold;
+    font-size: 0.92rem;
+    cursor: pointer;
+    list-style: none;
+    position: relative;
+    padding-right: 26px;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+summary::after {
+    content: "＋";
+    position: absolute;
+    right: 4px;
+    top: 0;
+    color: var(--brand-blue);
+    font-weight: bold;
+}
+
+details[open] summary::after {
+    content: "－";
+}
+
+details p {
+    margin-top: 8px;
+    padding: 8px 10px;
+    background-color: var(--bg-color);
+    border-radius: 8px;
+    color: var(--text-sub);
+    font-size: 0.88rem;
+}
+
+footer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--text-sub);
+    margin-top: 24px;
+}

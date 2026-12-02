@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0,
+    maximum-scale=1.0, user-scalable=no">
+    <link rel="stylesheet" href="app_FAQstyle.css">
+    <title>スグとめ ヘルプ・使い方ガイド</title>
+
+<body>
+
+<header>
+    <h1>スグとめ ヘルプガイド</h1>
+    <p>リアルタイム駐車場空き状況検索アプリ</p>
+</header>
+
+<!-- 目次 -->
+<nav class="toc">
+    <a href="#sec-pins">ピンの色と混雑度</a>
+    <a href="#sec-search">検索・履歴の使い方</a>
+    <a href="#sec-features">便利機能・設定</a>
+    <a href="#sec-faq">よくある質問 (FAQ)</a>
+</nav>
+
+<!-- 1. ピンの色分けと更新ルール -->
+<section id="sec-pins">
+    <h2>1. マップ上のピンの見方と更新</h2>
+    <p>駐車場のリアルタイムな空き状況に応じて、マップ上のピンが4種類で表示されます。</p>
+
+    <ul class="pin-list">
+        <li class="pin-item">
+            <div class="pin-badge pin-blue">空</div>
+            <div class="pin-desc">
+                <strong>青ピン（余裕あり）</strong>
+                <span>空車率が 50% 以上 の状態です。</span>
+            </div>
+        </li>
+        <li class="pin-item">
+            <div class="pin-badge pin-yellow">半分以下</div>
+            <div class="pin-desc">
+                <strong>黄ピン（やや混雑）</strong>
+                <span>空車率が 50% 未満、または空き台数が 3台以上 の状態です。</span>
+            </div>
+        </li>
+        <li class="pin-item">
+            <div class="pin-badge pin-red">残りわずか</div>
+            <div class="pin-desc">
+                <strong>赤ピン（残りわずか）</strong>
+                <span>空き台数が 1〜2台 の状態です。</span>
+            </div>
+        </li>
+        <li class="pin-item">
+            <div class="pin-badge pin-red">満</div>
+            <div class="pin-desc">
+                <strong>赤ピン「満」（満車）</strong>
+                <span>空き台数が 0台 の状態です。</span>
+            </div>
+        </li>
+    </ul>
+
+    <h3>マップの更新（5分制限について）</h3>
+    <p>マップ画面の「更新ボタン」を押すと、最新の混雑状況データを取得します。通信負荷軽減のため、<strong>一度更新すると次の更新まで5分間はボタンを押せない仕様</strong>となっています。5分経過後に再度更新が可能になります。</p>
+
+    <div class="note-box">
+        <strong>※データの計測について：</strong><br>
+        現地カメラのAI画像解析により台数変化を自動計測しています。通信環境や車両の入出庫タイミングにより、実際の現地状況と数分の誤差が生じる場合があります。
+    </div>
+</section>
+
+<!-- 2. 検索・絞り込み・履歴 -->
+<section id="sec-search">
+    <h2>2. 検索・絞り込み・履歴の使い方</h2>
+
+    <h3>目的地・駐車場の検索</h3>
+    <ul>
+        <li><strong>テキスト検索：</strong>地名・駐車場名・住所を入力すると検索候補が表示されます。</li>
+        <li><strong>音声入力検索：</strong>マイクボタンを押して話しかけることで検索できます。運転中の操作は危険ですので、必ず安全な場所に停車してからご使用ください。</li>
+    </ul>
+
+    <h3>検索条件の絞り込みと保存（最大10件）</h3>
+    <p>「検索条件絞り込み画面」で車両制限（ハイルーフ・軽専用）、最大料金、24時間営業、EV充電スタンドなどの条件を指定できます。</p>
+    <ul>
+        <li><strong>保存方法：</strong>絞り込み画面の一番下までスクロールし、「条件を保存」ボタンを押すと保存できます。</li>
+        <li><strong>保存上限：</strong>最大 <strong>10件</strong> まで保存可能です。上限に達した場合は、設定画面の「条件保存」から不要な条件を削除してください。</li>
+    </ul>
+
+    <h3>閲覧履歴と再検索（最大50件）</h3>
+    <p>詳細を確認した駐車場は自動で履歴に保存されます。履歴をタップすると、キーワードを再入力せずに最新の混雑状況を確認できます。</p>
+    <ul>
+        <li>履歴は最大 <strong>50件</strong> まで保持され、超えると古いものから自動削除されます（新しい順・古い順の並べ替えが可能）。</li>
+    </ul>
+</section>
+
+<!-- 3. 便利機能・カスタマイズ -->
+<section id="sec-features">
+    <h2>3. ルート案内・混雑予測・表示設定</h2>
+
+    <h3>駐車場の詳細確認とルート案内</h3>
+    <p>ピンをタップすると「駐車場名」「残り台数/総台数」「料金」「現在地からの所要時間」が表示されます。<strong>「GoogleMapsで開く」</strong>を押すと、外部のGoogleマップアプリが起動しナビゲーションを開始できます。</p>
+
+    <h3>混雑表示・予測画面</h3>
+    <p>ツールバー内のメモアイコン（混雑表示画面）から駐車場を選択すると、現在の混雑度と過去データに基づく今後の混雑予測を確認できます。</p>
+
+    <h3>表示カスタマイズ（設定画面）</h3>
+    <p>設定画面から、お好みに合わせて以下の5項目を変更できます（設定は端末内に自動保存されます）。</p>
+    <ul>
+        <li>文字サイズ（フォントサイズ）の変更</li>
+        <li>混雑度ピンのサイズ変更（標準・大・特大の3段階）</li>
+        <li>ダークモード / ライトモードの切り替え</li>
+        <li>時間帯（昼間・夜間）に応じた背景色の変更</li>
+        <li>絞り込み画面でよく使う条件項目の上部ピン留め・並び替え</li>
+    </ul>
+</section>
+
+<!-- 4. よくある質問 -->
+<section id="sec-faq">
+    <h2>4. よくある質問 (FAQ)</h2>
+
+    <details>
+        <summary>Q. アプリを起動したら現在地ではなく「東京都」が表示されます。</summary>
+        <p>端末の位置情報（GPS）がオフになっているか、アプリへの位置情報権限が許可されていない場合、初期位置として東京都周辺が表示されます。Android端末の「設定」＞「アプリ」＞「スグとめ」＞「権限」から位置情報を許可してください。</p>
+    </details>
+
+    <details>
+        <summary>Q. 音声入力検索が反応しません。</summary>
+        <p>端末のマイク使用権限が許可されていない可能性があります。Android端末のアプリ権限設定から「マイク」を許可したうえで再度お試しください。</p>
+    </details>
+
+    <details>
+        <summary>Q. iPhone（iOS）でも利用できますか？</summary>
+        <p>申し訳ございません。本アプリは Android 端末専用となっております。</p>
+    </details>
+
+    <details>
+        <summary>Q. 画面に「E0001」などのエラーコードが表示されます。</summary>
+        <p>「E」から始まる4桁のコードは通信エラー等の異常通知、「W」から始まるコードは警告通知です。電波の良い場所で少し時間をおいてから再度お試しください。解決しない場合は、エラーコードを控えて下記よりお問い合わせください。</p>
+    </details>
+</section>
+
+<footer>
+    &copy; 2026 時を切り取る会 - スグとめ
+</footer>
+
+</body>
+</html>
